@@ -12,34 +12,30 @@ public class UtilidadesTexto {
         System.out.print("Elija una opcion: ");
     }
 
-    public static void main (String [] args){
+    public static void main (String [] args) {
         Scanner scanner = new Scanner(System.in);
         int opcion = 0;
-        while (opcion != 5){
+        while (opcion != 5) {
             mostrarMenu();
             opcion = scanner.nextInt();
             scanner.nextLine();
 
-            if (opcion == 1){
+            if (opcion == 1) {
                 System.out.println("Verificar si una frase es Reves-Derecho: ");
-            }
-            else if (opcion == 2){
+            } else if (opcion == 2) {
                 System.out.println("Contador de vocales en una frase: ");
-            }
-            else if (opcion == 3) {
+            } else if (opcion == 3) {
                 System.out.println("Encriptar una frase: ");
-            }
-            else if (opcion == 4) {
+            } else if (opcion == 4) {
                 System.out.println("Desencriptar una frase: ");
-            }
-            else if (opcion == 5) {
+            } else if (opcion == 5) {
                 System.out.println("Saliendo...");
             }
-            scanner.close();
         }
-            }
+        scanner.close();
+    }
 
-        }
+
 }
 
 
