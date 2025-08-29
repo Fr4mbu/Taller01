@@ -2,6 +2,17 @@ import java.util.Scanner;
 
 public class UtilidadesTexto {
 
+    //metodo1
+    public static boolean esRevesDerecho(String frase) {
+        frase = frase.toLowerCase();
+        frase = frase.replace(" ", "");
+        String invertida = "";
+        for (int i = frase.length() - 1; i >= 0; i--) {
+            invertida = invertida + frase.charAt(i);
+        }
+        return frase.equals(invertida);
+    }
+
     public static void mostrarMenu(){
         System.out.println("MENU");
         System.out.println("1. Verificar si una frase es Reves-Derecho ");
@@ -21,7 +32,7 @@ public class UtilidadesTexto {
             scanner.nextLine();
 
             if (opcion == 1) {
-                System.out.println("Verificar si una frase es Reves-Derecho: ");
+                System.out.println("Ingrese una frase: ");
             } else if (opcion == 2) {
                 System.out.println("Contador de vocales en una frase: ");
             } else if (opcion == 3) {
@@ -36,18 +47,19 @@ public class UtilidadesTexto {
     }
 
 
-}
-
-
-
-
-
-
-
-
 
 
 }
+
+
+
+
+
+
+
+
+
+
 
 
 
