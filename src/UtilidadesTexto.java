@@ -26,8 +26,30 @@ public class UtilidadesTexto {
         return contador;
     }
 
-    public static void mostrarMenu(){
-        System.out.println("\n--- Menu");
+    //metodo3
+    public static String encriptarTexto(String frase) {
+        frase = frase.toLowerCase();
+        frase = frase.replace("a", "@");
+        frase = frase.replace("e", "&");
+        frase = frase.replace("i", "!");
+        frase = frase.replace("o", "*");
+        frase = frase.replace("u", "#");
+        return frase;
+    }
+
+    //metodo4
+    public static String desencriptarTexto(String frase) {
+        frase = frase.toLowerCase();
+        frase = frase.replace("@", "a");
+        frase = frase.replace("&", "e");
+        frase = frase.replace("!", "i");
+        frase = frase.replace("*", "o");
+        frase = frase.replace("#", "u");
+        return frase;
+    }
+
+    public static void mostrarMenu() {
+        System.out.println("\n Menu");
         System.out.println("1. Verificar si una frase es Reves-Derecho");
         System.out.println("2. Contar vocales en una frase");
         System.out.println("3. Encriptar una frase");
@@ -50,69 +72,31 @@ public class UtilidadesTexto {
                 String frase = scanner.nextLine();
                 boolean resultado = esRevesDerecho(frase);
                 System.out.println("¿Es Reves-Derecho?: " + resultado);
-            }
-            else if (opcion == 2) {
+            } else if (opcion == 2) {
                 System.out.print("Ingrese una frase: ");
                 String frase = scanner.nextLine();
                 int cantidad = contarVocales(frase);
                 System.out.println("Cantidad de vocales: " + cantidad);
-            }
-            else if (opcion == 3) {
+            } else if (opcion == 3) {
                 System.out.print("Ingrese una frase: ");
                 String frase = scanner.nextLine();
                 String encriptada = encriptarTexto(frase);
                 System.out.println("Texto encriptado: " + encriptada);
-            }
-            else if (opcion == 4) {
+            } else if (opcion == 4) {
                 System.out.print("Ingrese una frase encriptada: ");
                 String frase = scanner.nextLine();
                 String desencriptada = desencriptarTexto(frase);
                 System.out.println("Texto desencriptado: " + desencriptada);
-            }
-            else if (opcion == 5) {
+            } else if (opcion == 5) {
                 System.out.println("Saliendo...");
-            }
-            else {
+            } else {
                 System.out.println("Opcion invalida, intente otra vez");
             }
+        }
+
         scanner.close();
     }
-
-
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
