@@ -13,9 +13,22 @@ public class UtilidadesTexto {
         return frase.equals(invertida);
     }
 
+    //metodo2
+    public static int contarVocales(String frase) {
+        frase = frase.toLowerCase();
+        int contador = 0;
+        for (int i = 0; i < frase.length(); i++) {
+            char letra = frase.charAt(i);
+            if (letra == 'a' || letra == 'e' || letra == 'i' || letra == 'o' || letra == 'u') {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
     public static void mostrarMenu(){
-        System.out.println("MENU");
-        System.out.println("1. Verificar si una frase es Reves-Derecho ");
+        System.out.println("\n--- Menu");
+        System.out.println("1. Verificar si una frase es Reves-Derecho");
         System.out.println("2. Contar vocales en una frase");
         System.out.println("3. Encriptar una frase");
         System.out.println("4. Desencriptar una frase");
@@ -23,26 +36,45 @@ public class UtilidadesTexto {
         System.out.print("Elija una opcion: ");
     }
 
-    public static void main (String [] args) {
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int opcion = 0;
+
         while (opcion != 5) {
             mostrarMenu();
             opcion = scanner.nextInt();
             scanner.nextLine();
 
             if (opcion == 1) {
-                System.out.println("Ingrese una frase: ");
-            } else if (opcion == 2) {
-                System.out.println("Contador de vocales en una frase: ");
-            } else if (opcion == 3) {
-                System.out.println("Encriptar una frase: ");
-            } else if (opcion == 4) {
-                System.out.println("Desencriptar una frase: ");
-            } else if (opcion == 5) {
+                System.out.print("Ingrese una frase: ");
+                String frase = scanner.nextLine();
+                boolean resultado = esRevesDerecho(frase);
+                System.out.println("¿Es Reves-Derecho?: " + resultado);
+            }
+            else if (opcion == 2) {
+                System.out.print("Ingrese una frase: ");
+                String frase = scanner.nextLine();
+                int cantidad = contarVocales(frase);
+                System.out.println("Cantidad de vocales: " + cantidad);
+            }
+            else if (opcion == 3) {
+                System.out.print("Ingrese una frase: ");
+                String frase = scanner.nextLine();
+                String encriptada = encriptarTexto(frase);
+                System.out.println("Texto encriptado: " + encriptada);
+            }
+            else if (opcion == 4) {
+                System.out.print("Ingrese una frase encriptada: ");
+                String frase = scanner.nextLine();
+                String desencriptada = desencriptarTexto(frase);
+                System.out.println("Texto desencriptado: " + desencriptada);
+            }
+            else if (opcion == 5) {
                 System.out.println("Saliendo...");
             }
-        }
+            else {
+                System.out.println("Opcion invalida, intente otra vez");
+            }
         scanner.close();
     }
 
